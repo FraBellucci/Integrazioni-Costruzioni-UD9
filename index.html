@@ -511,70 +511,70 @@
         const inspectionPoints = {
             1: {
                 title: "Interruttore Differenziale",
-                description: "Verifica presenza interruttore differenziale da 30mA a protezione delle linee",
-                isCompliant: false, // ANOMALIA
-                correctFeedback: "❌ NON CONFORME: Manca l'interruttore differenziale da 30mA obbligatorio per la protezione contro contatti indiretti (Art. 80-82 D.Lgs. 81/2008, CEI 64-8/7).",
-                wrongFeedback: "⚠️ Sbagliato: In realtà questa è un'ANOMALIA grave. L'assenza del differenziale espone a rischio di folgorazione."
+                description: "Presente interruttore differenziale da 30mA a protezione delle linee",
+                isCompliant: true, // conforme
+                correctFeedback: "✅ L'interruttore differenziale da 30mA è obbligatorio per la protezione contro contatti indiretti (Art. 80-82 D.Lgs. 81/2008, CEI 64-8/7).",
+                wrongFeedback: "⚠️ Sbagliato: In realtà questo è conforme. L'assenza del differenziale espone a rischio di folgorazione."
             },
             2: {
                 title: "Grado di Protezione Quadro",
-                description: "Controllo marcatura grado IP del quadro elettrico di cantiere",
+                description: "Controllo marcatura: grado IP20 del quadro elettrico di cantiere",
                 isCompliant: false, // ANOMALIA
                 correctFeedback: "❌ NON CONFORME: Il quadro non riporta marcatura IP44 minima richiesta per ambienti cantiere (CEI EN 61439-4).",
                 wrongFeedback: "⚠️ Sbagliato: Questa è un'ANOMALIA. Il quadro deve avere almeno IP44 per protezione da schizzi e polveri."
             },
-            3: {
-                title: "Cavi Volanti",
-                description: "Verifica protezione cavi elettrici non interrati che attraversano zone di transito",
-                isCompliant: false, // ANOMALIA
-                correctFeedback: "❌ NON CONFORME: I cavi volanti non protetti costituiscono rischio inciampo e danneggiamento (D.Lgs. 81/2008 art. 80).",
-                wrongFeedback: "⚠️ Sbagliato: I cavi volanti non protetti sono un'ANOMALIA grave per rischio inciampo e danneggiamento meccanico."
-            },
+           3: {
+            title: "Tipologia Cavi",
+            description: "I cavi in uscita dal quadro sono di tipo H05VV-F, posati in canalina lungo la parete del baraccamento.",
+            isCompliant: false,
+            correctFeedback: "❌ Non conforme. H05VV-F è per installazioni fisse interne. In cantiere serve H07RN-F (resistente a urti, umidità, oli - CEI 64-8/7).",
+            wrongFeedback: "⚠️ Attenzione: anche se in canalina, il tipo di cavo è sbagliato! H05VV-F non resiste alle condizioni di cantiere."
+            }
             4: {
                 title: "Collegamento a Terra",
-                description: "Controllo presenza e visibilità del collegamento di messa a terra",
+                description: "Controllo: il collegamento di messa a terra è presente anche se poco visibile",
                 isCompliant: false, // ANOMALIA
                 correctFeedback: "❌ NON CONFORME: Assenza di collegamento a terra visibile e verificabile (CEI 64-8 e D.Lgs. 81/2008 art. 86).",
                 wrongFeedback: "⚠️ Sbagliato: L'assenza di messa a terra visibile è un'ANOMALIA critica."
             },
             5: {
                 title: "Tipologia Prese",
-                description: "Verifica conformità prese installate: domestiche o industriali CEE",
-                isCompliant: false, // ANOMALIA
-                correctFeedback: "❌ NON CONFORME: Prese domestiche vietate in cantiere. Obbligatorie prese industriali CEE (CEI 64-8/7).",
+                description: "Verifica conformità prese installate: prese industriali CEE",
+                isCompliant: true, // conforme
+                correctFeedback: "✅ CONFORME: Prese domestiche vietate in cantiere. Obbligatorie prese industriali CEE (CEI 64-8/7).",
                 wrongFeedback: "⚠️ Sbagliato: Le prese domestiche in cantiere sono un'ANOMALIA. Solo prese industriali CEE sono ammesse."
             },
             6: {
-                title: "Chiusura Quadro",
-                description: "Controllo sistema di chiusura del quadro per evitare accessi non autorizzati",
-                isCompliant: false, // ANOMALIA
-                correctFeedback: "❌ NON CONFORME: Quadro aperto senza chiusura a chiave espone a manomissioni (CEI EN 61439-4).",
-                wrongFeedback: "⚠️ Sbagliato: Il quadro deve essere chiuso a chiave. Questa è un'ANOMALIA."
-            },
+            title: "Chiusura Quadro",
+            description: "Il quadro è dotato di sportello con sistema di chiusura a scatto che mantiene lo sportello ben serrato. Il preposto controlla l'apertura quotidianamente.",
+            isCompliant: false,
+            correctFeedback: "❌ Non conforme. Anche se lo sportello si chiude correttamente, serve chiusura A CHIAVE per impedire accesso a personale non autorizzato (CEI EN 61439-4, D.Lgs. 81/2008 art. 80).",
+            wrongFeedback: "⚠️ Attenzione: 'ben serrato' non basta! Serve chiusura con CHIAVE per controllare gli accessi. Lo scatto non è sufficiente."
+            }
             7: {
-                title: "Prolunghe Multiple",
-                description: "Verifica presenza di prolunghe collegate a cascata",
-                isCompliant: false, // ANOMALIA
-                correctFeedback: "❌ NON CONFORME: Prolunghe collegate a cascata vietate per rischio surriscaldamento (CEI 64-8).",
-                wrongFeedback: "⚠️ Sbagliato: Le prolunghe multiple sono un'ANOMALIA per rischio incendio."
-            },
+            title: "Derivazioni Elettriche",
+            description: "Dal quadro partono tre prolunghe H07RN-F da 25m ciascuna, collegate singolarmente a tre diverse linee protette da differenziale. Ogni prolunga alimenta un'unica utenza.",
+            isCompliant: true, // CONFORME
+            correctFeedback: "✅ Conforme. Anche se ci sono più prolunghe, sono collegate SINGOLARMENTE (non a cascata) e ognuna ha la propria protezione. Questo è ammesso (CEI 64-8/7).",
+            wrongFeedback: "⚠️ Attenzione: questa è conforme! Più prolunghe vanno bene se NON sono collegate a cascata e hanno protezione dedicata."
+            }
             8: {
                 title: "Attraversamento Cavi",
-                description: "Controllo percorso cavi in zone di passaggio mezzi e personale",
+                description: "I cavi elettrici escono dal quadro attraverso i pressacavi inferiori, protetti da canaline e posati sul piano di transito dei mezzi. ",
                 isCompliant: false, // ANOMALIA
-                correctFeedback: "❌ NON CONFORME: I cavi attraversano zone di passaggio senza protezione adeguata (D.Lgs. 81/2008).",
-                wrongFeedback: "⚠️ Sbagliato: Cavi in zona di passaggio senza protezione sono un'ANOMALIA."
+                correctFeedback: "❌ Non conforme. Anche se protetti da canaline, i cavi non possono essere posati sul piano di transito mezzi. Devono essere interrati, sospesi o in passacavi corazzati (CEI 64-8/7).",
+                wrongFeedback: "⚠️ Attenzione: le canaline standard non resistono al peso dei mezzi! Servono soluzioni specifiche per attraversamenti carrabili."
             },
             9: {
                 title: "Interruttore Magnetotermico",
-                description: "Verifica presenza interruttori magnetotermici sulle linee principali",
+                description: "Verifica: presenza interruttori magnetotermici sulle linee principali",
                 isCompliant: true, // CONFORME
                 correctFeedback: "✅ CONFORME: Gli interruttori magnetotermici sono presenti e correttamente dimensionati secondo CEI 64-8.",
                 wrongFeedback: "⚠️ Sbagliato: In realtà questo punto è CONFORME. Gli interruttori magnetotermici sono obbligatori e presenti."
             },
             10: {
                 title: "Etichettatura Linee",
-                description: "Controllo presenza etichette identificative su ogni linea elettrica",
+                description: "Controllo: presenza etichette identificative su ogni linea elettrica",
                 isCompliant: true, // CONFORME
                 correctFeedback: "✅ CONFORME: L'etichettatura delle linee è presente e leggibile (D.Lgs. 81/2008 e CEI 64-8).",
                 wrongFeedback: "⚠️ Sbagliato: Questo punto è CONFORME. L'etichettatura è obbligatoria ed è stata correttamente applicata."
